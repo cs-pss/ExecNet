@@ -1,0 +1,17 @@
+<link rel="stylesheet" href="{{url_for('static', filename='css/terminal.css')}}">
+<div class="shell-container">
+    <div class="shell-box">
+        <div id="output"></div>
+        <input id="input" autofocus>
+    </div>
+
+    <div class="suggest-box">
+        <h3>Need help?</h3>
+        <form id="suggest-form">
+            <input type="text" id="suggest-input" placeholder="Describe your task..." required>
+            <button type="submit">Suggest Command</button>
+        </form>
+        <pre id="suggest-output"></pre>
+    </div>
+</div>
+

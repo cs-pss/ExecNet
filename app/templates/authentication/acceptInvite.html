@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			background-color: #f9f9f9;
+		}
+		#invite-card {
+			background: #fff;
+			border-radius: 8px;
+			box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+		}
+		h3 {
+			text-align: center;
+			color: #333;
+		}
+		label {
+			display: block;
+			margin-bottom: 6px;
+			font-weight: bold;
+			color: #555;
+		}
+		input[type="email"],
+		input[type="password"] {
+			width: 100%;
+			padding: 8px;
+			margin-bottom: 15px;
+			border: 1px solid #ccc;
+			border-radius: 4px;
+			box-sizing: border-box;
+		}
+		button {
+			width: 100%;
+			padding: 10px;
+			background-color: #007BFF;
+			color: #fff;
+			border: none;
+			border-radius: 4px;
+			cursor: pointer;
+			font-size: 14px;
+		}
+		button:hover {
+			background-color: #0056b3;
+		}
+		#accept-response {
+			margin-top: 15px;
+			text-align: center;
+			color: green;
+			font-weight: bold;
+		}
+	</style>
+</head>
+<body>
+	<div id="invite-card" style="max-width:400px;margin:auto;padding:20px;border:1px solid #ccc;">
+		<h3>Set Your Password</h3>
+		<form id="accept-form">
+			<input type="hidden" name="token" value="{{ token }}">
+			<label>Email:</label>
+			<input type="email" value="{{ user.email }}" readonly><br><br>
+			<label>New Password:</label>
+			<input type="password" name="password" required><br><br>
+			<button type="submit">Activate Account</button>
+		</form>
+		<div id="accept-response"></div>
+	</div>
+	<script src="{{ url_for('static', filename='javascript/public.js') }}"></script>
+	<script>bindAcceptForm();</script>
+</body>
+</html>

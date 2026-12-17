@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    form {
+      padding: 10px;
+      border: 1px solid #ccc;
+      width: 250px;
+    }
+
+    label {
+      display: block;
+      margin: 8px 0 4px;
+    }
+
+    button {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h3>Service Access Control</h3>
+  <form id="service-access-form">
+    <label>Command Prompt:</label>
+    <input type="checkbox" name="command_prompt" {% if access.command_prompt %}checked{% endif %}>
+
+    <label>Script Execution:</label>
+    <input type="checkbox" name="script_execution" {% if access.script_execution %}checked{% endif %}>
+
+    <label>File Upload:</label>
+    <input type="checkbox" name="file_upload" {% if access.file_upload %}checked{% endif %}>
+
+    <button type="submit">Update Access</button>
+  </form>
+  <div id="service-access-response"></div>
+</body>
+</html>

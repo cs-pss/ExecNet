@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<style>
+		form 
+		{
+			padding: 10px;
+			border: 1px solid #ccc;
+			width: 280px;
+		}
+
+		label 
+		{
+			display: block;
+			margin: 8px 0 4px;
+		}
+
+		input, select 
+		{
+			width: 100%;
+			padding: 4px;
+			margin-bottom: 10px;
+		}
+
+		button 
+		{
+			padding: 6px 12px;
+		}
+	</style>
+</head>
+<body>
+	<h3>Invite a New User</h3>
+	<form id="invite-form">
+		<label>Name:</label>
+		<input type="text" name="name" required>
+		<label>Email:</label>
+		<input type="email" name="email" required>
+		<label>Role:</label>
+		<select name="role" required>
+		<option value="employee">Employee</option>
+		</select>
+		<label>Default Password:</label>
+		<input type="password" name="password" required>
+		<button type="submit">Send Invite</button>
+	</form>
+	<div id="invite-response"></div>
+</body>
+</html>

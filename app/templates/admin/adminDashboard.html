@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ExecNet Admin Dashboard</title>
+    <script src="{{ url_for('static', filename='javascript/admin.js') }}"></script>
+    <style>
+        body 
+		{
+            margin: 0;
+        }
+
+        .top-bar 
+		{
+            background-color: black;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .main-layout 
+		{
+            display: flex;
+            height: 90vh;
+        }
+
+        .sidebar 
+		{
+            width: 200px;
+            background-color: black;
+            padding: 10px;
+        }
+
+        .sidebar a 
+		{
+            color: white;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover 
+		{
+            text-decoration: underline;
+        }
+
+        #content-area 
+		{
+            flex: 1;
+            padding: 20px;
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <h2>ExecNet</h2>
+    </div>
+    <div class="main-layout">
+        <div class="sidebar">
+            <p><a href="#" onclick="loadContent('invite_user')">Invite User</a></p>
+            <p><a href="#" onclick="loadContent('service_access')">Service Access</a></p>
+            <p><a href="#" onclick="loadContent('view_logs')">View Logs</a></p>
+            <p><a href="/logout">Logout</a></p>
+        </div>
+        <div id="content-area">
+            <h3>Welcome, {{ current_user.name }} ({{ current_user.role }})</h3>
+            <p>Select an option from the sidebar.</p>
+        </div>
+    </div>
+</body>
+</html>

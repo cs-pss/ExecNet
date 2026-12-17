@@ -1,0 +1,8 @@
+<h2>Run a Script</h2>
+<form id="script-form" enctype="multipart/form-data">
+    <input type="file" name="script" accept=".py,.bat,.ps1" required />
+    <button type="submit">Execute</button>
+</form>
+
+<pre id="scriptOutput" class="shell-box"></pre>
+<link rel="stylesheet" href="{{url_for('static', filename='css/terminal.css')}}">
